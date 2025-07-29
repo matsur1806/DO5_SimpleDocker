@@ -18,12 +18,12 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf  # Убрали :ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
     depends_on:
       - app
     networks:
       - internal
-    command: nginx -g 'daemon off;'  # Явный запуск в foreground
+    command: nginx -g 'daemon off;'
 
 networks:
   internal:
