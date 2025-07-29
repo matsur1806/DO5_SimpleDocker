@@ -1,22 +1,29 @@
-version: "3"
+version: "3.8"
+
 services:
   app:
     build:
-      context: ../part_4_and_5/.
-      dockerfile: Dockerfile 
+      context: ../part_4_and_5
+      dockerfile: Dockerfile
+    container_name: app
+    expose:
+      - "8080"
     networks:
       - internal
+    command: spawn-fcgi -p 8080 -n /app/server
 
   nginx:
-    image: nginx:latest
+    image: nginx:alpine
+    container_name: nginx
     ports:
-      - "80:8080"
+      - "80:80"
     volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf  # Убрали :ro
     depends_on:
       - app
     networks:
       - internal
+    command: nginx -g 'daemon off;'  # Явный запуск в foreground
 
 networks:
   internal:
